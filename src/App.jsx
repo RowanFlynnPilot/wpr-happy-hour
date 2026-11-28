@@ -286,13 +286,22 @@ function BarCard({ bar, specials, now, showDays, trackNow, linked, level, week }
   const tags = bar.tags.filter(inSeason);
   const isSaved = saved?.has(bar.id);
   const [downloaded, setDownloaded] = useState(false);
+  const [shareFailed, setShareFailed] = useState(false);
   const Name = `h${level}`;
+  // A day's rows run by the clock. A week's run Monday to Sunday, then by the clock.
+  const firstDay = (g) => Math.min(...g.days.map((d) => WEEK_ORDER.indexOf(d)));
+  const rows = week ? [...groupSpecials(specials)].sort((a, b) => firstDay(a) - firstDay(b)) : groupSpecials(specials);
   const share = () => {
     track('share', bar);
     return navigator
       .share({ title: bar.name, text: `${bar.name}: specials and times on Wausau Pilot & Review’s Happy Hour Finder`, url: listingUrl(bar) })
-      // AbortError is the reader closing the sheet; anything else, say so
-      .catch((e) => e.name === 'AbortError' || announce('Sharing isn’t available here'));
+      // AbortError is the reader closing the sheet. Anything else: say so on the card,
+      // with the link to copy by hand
+      .catch((e) => {
+        if (e.name === 'AbortError') return;
+        setShareFailed(true);
+        announce(`Sharing isn’t available here. The link to ${bar.name} is shown to copy.`);
+      });
   };
   return (
     <article
@@ -336,7 +345,7 @@ function BarCard({ bar, specials, now, showDays, trackNow, linked, level, week }
         {fresh?.verified && <Seal />}
       </header>
       <div className="card-specials">
-        {groupSpecials(specials).map((g, i) => (
+        {rows.map((g, i) => (
           <SpecialRow key={i} group={g} now={now} showDays={showDays} allDays={linked || week} />
         ))}
         {bar.note && <p className="card-note">{bar.note}</p>}
@@ -386,6 +395,12 @@ function BarCard({ bar, specials, now, showDays, trackNow, linked, level, week }
               Report a change
             </a>
           </p>
+          {shareFailed && (
+            <p className="card-share-link">
+              Sharing isn’t available here. Copy the link:
+              <input className="view-link-url mono" readOnly value={listingUrl(bar)} aria-label={`Link to ${bar.name}`} onFocus={(e) => e.target.select()} />
+            </p>
+          )}
         </div>
       </div>
     </article>
@@ -862,7 +877,7 @@ export default function App() {
         )}
         {/* The disclosure and the key, before the first listing rather than after the last */}
         <p className="list-key">
-          Every listing is a paid partner placement. Each says where its specials came from; those marked{' '}
+          Every listing is a paid placement. Each says where its specials came from; those marked{' '}
           <span className="chip chip-placeholder">Being confirmed</span> are still being checked with the bar.
         </p>
         <p className="sr-only" role="status">

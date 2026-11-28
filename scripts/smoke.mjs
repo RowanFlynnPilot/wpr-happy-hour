@@ -145,6 +145,12 @@ try {
   await check('Share this view: when the share sheet refuses, the link is shown to copy', FRIDAY_5PM, '?view=sat', async (page) => {
     await page.getByRole('button', { name: 'Share this view' }).click();
     assert.match(await page.getByLabel('Link to this view').inputValue(), /\?view=sat$/);
+    // ...and the same on a bar's card: the failure is visible, with that bar's link
+    const card = page.locator('article.card').first();
+    const name = await card.locator('.card-name').innerText();
+    await card.getByRole('button', { name: 'Share' }).click();
+    assert.match(await card.locator('.card-share-link').innerText(), /Sharing isn’t available here/);
+    assert.match(await page.getByLabel(`Link to ${name}`).inputValue(), /\?bar=[a-z0-9-]+$/);
   }, { share: 'refuses' });
 
   await check('A bar’s own link lands on its card, with its whole week', FRIDAY_5PM, `?bar=${known.id}`, async (page) => {
@@ -154,6 +160,10 @@ try {
     const { y } = await card.boundingBox();
     assert.ok(y >= 0 && y < 300, `the card is not near the top of the screen (y=${Math.round(y)})`);
     assert.equal(await card.locator('.special-days').count(), await card.locator('.special').count()); // every row names its days
+    // ...and the week reads Monday to Sunday
+    const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const firsts = (await card.locator('.special-days').allInnerTexts()).map((t) => order.indexOf(t.slice(0, 3)));
+    assert.deepEqual(firsts, [...firsts].sort((a, b) => a - b));
   });
 
   await check('Thanksgiving: nothing is claimed as pouring', THANKSGIVING, '', async (page) => {

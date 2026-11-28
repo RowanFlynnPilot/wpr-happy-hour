@@ -495,7 +495,7 @@ against the dashboard by eye.
   SIL Open Font License, latin subsets).
 - **Link preview:** `og.html` is screenshotted at deploy into `og-image.png` (the
   picture a shared link shows), in the evening look with Friday's skyline.
-- **Disclosure first:** "Every listing is a paid partner placement…" and the "Being
+- **Disclosure first:** "Every listing is a paid placement…" and the "Being
   confirmed" key sit above the first listing, not in the footer.
 - **Sponsor slot:** footer line reserved for the title sponsor.
 - **Paid links:** bar websites and the sponsor link carry `rel="sponsored"` (every

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-17",
+  "updated": "2026-11-28",
   "sponsor": null,
   "bars": [
     {
@@ -809,13 +809,60 @@
       "website": "https://hoehnshuddlebarandgrill.com/",
       "tier": "partner",
       "verifiedOn": null,
-      "checked": null,
+      "checked": {
+        "on": "2026-11-28",
+        "via": "website"
+      },
       "tags": [],
       "note": null,
       "photo": null,
       "logo": null,
       "ad": null,
       "specials": [
+        {
+          "days": [
+            "mon"
+          ],
+          "start": "11:00",
+          "end": "21:00",
+          "type": "food",
+          "items": [
+            "PLACEHOLDER — time being confirmed: Meat Monday — a selection of meats, $9.99"
+          ]
+        },
+        {
+          "days": [
+            "tue"
+          ],
+          "start": "11:00",
+          "end": "21:00",
+          "type": "food",
+          "items": [
+            "PLACEHOLDER — time being confirmed: All-you-can-eat wings, $14.99"
+          ]
+        },
+        {
+          "days": [
+            "wed"
+          ],
+          "start": "11:00",
+          "end": "21:00",
+          "type": "food",
+          "items": [
+            "PLACEHOLDER — time being confirmed: All-you-can-eat shrimp, $14.99"
+          ]
+        },
+        {
+          "days": [
+            "thu"
+          ],
+          "start": "11:00",
+          "end": "21:00",
+          "type": "food",
+          "items": [
+            "PLACEHOLDER — time being confirmed: Fresh smoked meats"
+          ]
+        },
         {
           "days": [
             "fri"
@@ -825,6 +872,39 @@
           "type": "food",
           "items": [
             "PLACEHOLDER — being confirmed: Early bird: 1 pc fish $9.99 — dine-in, with any drink purchase"
+          ]
+        },
+        {
+          "days": [
+            "fri"
+          ],
+          "start": "10:00",
+          "end": "21:00",
+          "type": "food",
+          "items": [
+            "PLACEHOLDER — time being confirmed: Friday fish fry"
+          ]
+        },
+        {
+          "days": [
+            "sat"
+          ],
+          "start": "10:00",
+          "end": "21:00",
+          "type": "food",
+          "items": [
+            "PLACEHOLDER — time being confirmed: Prime rib Saturday"
+          ]
+        },
+        {
+          "days": [
+            "sun"
+          ],
+          "start": "10:00",
+          "end": "22:00",
+          "type": "food",
+          "items": [
+            "PLACEHOLDER — time being confirmed: Smash burgers, $12.99"
           ]
         }
       ]

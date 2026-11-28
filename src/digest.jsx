@@ -142,7 +142,7 @@ function Digest() {
           </p>
         )}
 
-        <p className="digest-fine">Every listing is a paid partner placement, confirmed with the bar by phone.</p>
+        <p className="digest-fine">Every listing is a paid placement, confirmed with the bar by phone.</p>
       </div>
     </div>
   );

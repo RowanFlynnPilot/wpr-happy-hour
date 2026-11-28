@@ -296,7 +296,7 @@ function Check() {
           {notice}
         </p>
         <p className="check-fine">
-          This page sends nothing by itself: your own email does. Every listing on the finder is a paid partner placement; Chris
+          This page sends nothing by itself: your own email does. Every listing on the finder is a paid placement; Chris
           can walk you through it when he calls, or reach him at 715-301-5539.
         </p>
       </div>

@@ -15,7 +15,9 @@ cron, no backend, no Supabase — content has no upstream source. Do not add any
   schema changes update the validator in the same commit, no silent fallbacks,
   no defaults.
 - Bar contact info NEVER goes in bars.json (it lives in a separate Notion CRM).
-- Tiers are exactly "partner" | "featured" — every listing is a paid placement,
+- Tiers are exactly "partner" | "featured" — every listing is a paid placement
+  (the disclosure is worded "paid placement" everywhere, never "paid partner
+  placement": owner decision 2026-11-28),
   there is no free tier (owner decision, July 2026). Billing and sales live with
   Chris Weber offline; no payment code in the tool. No third tier without
   explicit ask.
@@ -130,6 +132,10 @@ Hoehn's early bird and Ballyhoos' free old fashioned were no longer on their sit
 and are PLACEHOLDER-marked until Chris confirms; Oliva's, Nevermore (sites block
 automated reads), Mill Yard, Hatley Hangout (Facebook only) and Hog Creek's prime
 rib ounces (menu PDF) still need a manual look.
+
+Hoehn's re-read 2026-11-28: the early bird is still absent. Its site lists a food
+special for each day with prices but no serving times, so all seven went in marked
+"time being confirmed", in the kitchen's posted hours (owner said to add them).
 
 Untimed specials (owner rule, 2026-09-26): a drink special the bar lists by day
 with no time may use the bar's own posted open hours for that day. A food special
