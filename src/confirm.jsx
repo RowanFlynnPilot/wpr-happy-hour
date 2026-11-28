@@ -161,11 +161,11 @@ function Check() {
       )}
 
       <h2>Your specials</h2>
-      {rows.length === 0 && <p className="check-none">No specials listed. Add one below, or tell us in “Anything else” if you don’t run any.</p>}
+      {rows.length === 0 && <p className="check-none">No specials listed. Add one below, or send this as it is if you don’t run any.</p>}
       {rows.map((row, i) => (
         <fieldset className="check-row" key={i} aria-describedby={problems[i] && (row.touched || row.guess) ? `check-problem-${i}` : undefined}>
           <legend>Special {i + 1}</legend>
-          {row.guess && <p className="check-guess">This one is our best guess. Please correct it.</p>}
+          {row.guess && <p className="check-guess">This one is our best guess. Correct anything that’s off.</p>}
           <div className="check-days" role="group" aria-label="Days">
             {WEEK_ORDER.map((d) => (
               <label key={d} className={row.days.includes(d) ? 'on' : ''}>
@@ -332,7 +332,7 @@ function Index() {
             <span className={b.verifiedOn ? 'ok' : ''}>{outreachStatus(b)}</span>
             <span className="check-out">
               <button type="button" className="link-btn" aria-label={`Copy text message for ${b.name}`} title="Copy text message" onClick={() => copy(b)}>
-                {copied === b.id ? 'Copied' : 'Copy text'}
+                {copied === b.id ? 'Copied' : 'Copy text message'}
               </button>
               <a href={mail(b)} aria-label={`Open email for ${b.name}`}>
                 Email

@@ -22,8 +22,8 @@ const rows = [
 const OUT = new URL('../outreach/', import.meta.url);
 await mkdir(OUT, { recursive: true });
 // A byte-order mark so Excel reads the apostrophes and ampersands as UTF-8
-await writeFile(new URL('listing-check-links.csv', OUT), `﻿${rows.map((r) => r.map(cell).join(',')).join('\r\n')}\r\n`);
+await writeFile(new URL('listing-check-links.csv', OUT), `\uFEFF${rows.map((r) => r.map(cell).join(',')).join('\r\n')}\r\n`);
 
 const count = (status) => bars.filter((b) => outreachStatus(b) === status).length;
 console.log(`Wrote outreach/listing-check-links.csv — ${bars.length} bars`);
-console.log(`  ${count('Our guess only')} our guess only · ${count('From their own site')} from their own site · ${count('Verified')} verified`);
+console.log(`  ${count('Our guess only')} our guess only · ${count('From their own advertising')} from their own advertising · ${count('Verified')} verified`);

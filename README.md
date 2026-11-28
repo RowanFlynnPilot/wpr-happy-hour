@@ -148,8 +148,8 @@ pastes them into the sheet. A guess the owner sent back untouched is named in th
 call are in the email only, never in bars.json.
 
 **Sending the links.** `confirm.html` lists every bar with what the finder holds for it
-("Our guess only", "From their own site", "Verified") and two ways to send its link:
-**Copy text** (a text message, link last, worded as a follow-up to a call or visit: "As
+("Our guess only", "From their own advertising", "Verified") and two ways to send its link:
+**Copy text message** (a text message, link last, worded as a follow-up to a call or visit: "As
 promised, here's the link…") and **Email** (opens a drafted email with no recipient —
 Chris adds the address from his sheet; it says listings are paid placements). A bar we
 hold only guesses for is told we're *adding* it and asked for its specials, not asked to
@@ -452,7 +452,7 @@ against the dashboard by eye.
   is deliberately left alone: on the WordPress page a changing address would pass every
   search a reader types to that page's analytics. Inside the iframe, copying needs
   `clipboard-write` in the frame's `allow` (in the snippet above).
-- **All bars A–Z:** every bar with its whole week, for looking one bar up. Featured
+- **All bars A to Z:** every bar with its whole week, for looking one bar up. Featured
   partners with a sourced special lead, then every bar with one, then the rest folded
   into "N more, specials being confirmed" (open during a search or for a linked or saved
   bar). City, type, tag, search and My bars all apply.

@@ -357,7 +357,7 @@ function BarCard({ bar, specials, now, showDays, trackNow, linked, level, week }
                 onClick={() => {
                   toggleSaved(bar.id);
                   if (!isSaved) track('save', bar);
-                  announce(isSaved ? `${bar.name} removed from your bars` : `${bar.name} saved to your bars`);
+                  announce(isSaved ? `${bar.name} removed from My bars` : `${bar.name} saved to My bars`);
                 }}
               >
                 {isSaved ? 'Saved' : 'Save'}
@@ -818,7 +818,7 @@ export default function App() {
             </select>
             {tagsNow.length > 0 && (
               <select value={activeTag} onChange={(e) => setTag(e.target.value)} aria-label="Filter by feature">
-                <option value="all">Any spot</option>
+                <option value="all">Any feature</option>
                 {tagsNow.map((t) => (
                   <option key={t} value={t}>
                     {TAGS[t]}
@@ -833,7 +833,7 @@ export default function App() {
             )}
             {/* Every bar with its whole week; pressed again, back to what's on now */}
             <button type="button" className={`mine-btn${view === 'all' ? ' active' : ''}`} aria-pressed={view === 'all'} onClick={() => setView(view === 'all' ? 'now' : 'all')}>
-              All bars A–Z
+              All bars A to Z
             </button>
           </div>
           <input

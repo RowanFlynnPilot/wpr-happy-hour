@@ -13,7 +13,7 @@ test('confirmUrl: the listing check on the finder\u2019s own site', () => {
 
 test('outreachStatus: what the owner will find', () => {
   assert.equal(outreachStatus(bar({ verifiedOn: '2026-11-01' })), 'Verified');
-  assert.equal(outreachStatus(bar()), 'From their own site');
+  assert.equal(outreachStatus(bar()), 'From their own advertising');
   assert.equal(outreachStatus(bar({ specials: [special(['PLACEHOLDER \u2014 specials being confirmed'])] })), 'Our guess only');
 });
 

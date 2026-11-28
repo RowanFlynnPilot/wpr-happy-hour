@@ -86,7 +86,7 @@ try {
   });
 
   await check('All bars A to Z: every bar, in name order', FRIDAY_5PM, '', async (page) => {
-    await page.getByRole('button', { name: 'All bars A–Z' }).click();
+    await page.getByRole('button', { name: 'All bars A to Z' }).click();
     assert.equal(await heroCount(page), bars.length);
     assert.equal(await cards(page), bars.length);
     // the open part of the list is the sourced, non-leading bars, A to Z

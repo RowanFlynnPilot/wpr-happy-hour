@@ -10,7 +10,7 @@ export const confirmUrl = (bar) => `${CONFIRM_BASE}?bar=${bar.id}`;
 
 // What the finder holds for a bar today, so Chris knows what the owner will see:
 // phone-verified, specials from the bar's own advertising, or only a research guess
-export const outreachStatus = (bar) => (bar.verifiedOn ? 'Verified' : sourcedOf(bar.specials).length > 0 ? 'From their own site' : 'Our guess only');
+export const outreachStatus = (bar) => (bar.verifiedOn ? 'Verified' : sourcedOf(bar.specials).length > 0 ? 'From their own advertising' : 'Our guess only');
 
 // Owner decisions on the wording, 2026-11-22:
 //  - A bar we hold only guesses for is told we're adding it and asked for its

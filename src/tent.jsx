@@ -43,7 +43,7 @@ function Panel() {
       <div className="tent-words">
         <p className="tent-bar">{bar.name}</p>
         <h1 className="tent-headline">Scan for our happy hour</h1>
-        <p className="tent-sub">Today’s specials and times, on the Happy Hour Finder.</p>
+        <p className="tent-sub">Our specials and times, on the Happy Hour Finder.</p>
         <p className="tent-from">
           <img className="tent-badge" src="./wpr-typewriter-badge.png" alt="" />
           <img className="tent-wordmark" src="./wpr-wordmark.png" alt="Wausau Pilot & Review" />
